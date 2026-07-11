@@ -1,0 +1,15 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: assistant-db
+    environment:
+      POSTGRES_USER: novaria
+      POSTGRES_PASSWORD: dev_password_local
+      POSTGRES_DB: assistant
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

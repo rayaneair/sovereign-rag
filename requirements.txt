@@ -1,0 +1,7 @@
+fastembed
+psycopg[binary]
+python-dotenv
+ollama
+docling
+fastapi
+uvicorn

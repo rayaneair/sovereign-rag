@@ -1,0 +1,21 @@
+# Secrets — NE JAMAIS publier
+.env
+*.env
+secrets.*
+
+# Environnement Python
+venv/
+__pycache__/
+*.pyc
+
+# Modèles / caches lourds
+*.onnx
+.cache/
+
+# Docker volumes locaux
+pgdata/
+
+# OS / éditeur
+.DS_Store
+.vscode/
+Thumbs.db
