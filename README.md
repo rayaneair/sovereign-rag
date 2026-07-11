@@ -123,14 +123,17 @@ python ingest.py      # chunk + embed + store in pgvector
 uvicorn api:app --reload
 ```
 Interactive docs available at `http://127.0.0.1:8000/docs`.
+Keep this terminal running.
 
 ### 6. Open the interface
-Serve the web folder and open it in your browser:
+In a **second terminal**, serve the web folder (the API from step 5 must stay running):
 ```bash
 cd web
 python -m http.server 5500
 ```
 Then visit `http://127.0.0.1:5500/nexora.html`.
+
+> The app runs two local servers in parallel: the API (port 8000) and the web interface (port 5500). Both must stay running.
 
 ---
 
