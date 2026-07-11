@@ -34,27 +34,28 @@ Most RAG demos send your documents to a third-party API. For law firms, healthca
 
 ## Architecture
 
-```
-                    ┌──────────────────────────────────────────────┐
-                    │              INGESTION (offline)             │
-                    │                                              │
-  messy PDF  ──▶  extract.py ──▶ clean Markdown ──▶ ingest.py      │
-                    │  (Docling)                    (chunk +       │
-                    │                                embed) ──▶ pgvector
-                    └──────────────────────────────────────────────┘
+**Ingestion (offline)** — documents are prepared once and stored as vectors:
 
-                    ┌──────────────────────────────────────────────┐
-                    │                QUERY (live)                  │
-                    │                                              │
-  question ─▶ api.py ─▶ guard.py ─▶ retrieve.py ─▶ generate.py ─▶ answer
-                    │   (FastAPI)   (input      (pgvector   (Ollama +   + sources
-                    │               filter)      search)     guardrail
-                    │                                        + output
-                    │                                        control)
-                    └──────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    A["Messy PDF"] --> B["extract.py<br/>Docling"]
+    B --> C["Clean Markdown"]
+    C --> D["ingest.py<br/>chunk + embed"]
+    D --> E[("pgvector")]
 ```
 
-Every module does one job, so the source can change (test files → real PDFs → Cisco docs) without touching the rest of the pipeline.
+**Query (live)** — every question flows through the security and retrieval layers:
+
+```mermaid
+flowchart LR
+    Q["Question"] --> API["api.py<br/>FastAPI"]
+    API --> G["guard.py<br/>input filter"]
+    G --> R["retrieve.py<br/>pgvector search"]
+    R --> GEN["generate.py<br/>Ollama + guardrail<br/>+ output control"]
+    GEN --> ANS["Sourced answer"]
+```
+
+Every module does one job, so the document source can change without touching the rest of the pipeline.
 
 ---
 
@@ -161,7 +162,6 @@ sovereign-rag/
 - [ ] Hybrid search (semantic + keyword) with reranking
 - [ ] Multi-tenant isolation (per-client row-level security)
 - [ ] Observability (structured logs, tracing)
-- [ ] Domain expansion: technical documentation assistant (Cisco Catalyst CLI)
 
 ---
 
